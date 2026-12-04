@@ -1,17 +1,28 @@
+'''imports'''
 import anthropic
+from dotenv import load_dotenv
 
-client = anthropic.Anthropic()
+load_dotenv()
 
-message = client.messages.create(
-    model="claude-haiku-4-5",
-    max_tokens="1024",
-    messages=[
-        {
-            "role": "user",
-            "content": "Hello, Claude",
-        }
-    ],
-)
-for block in message.content:
-    if block.type == "text":
-        print(block.text)
+def main():
+    '''Chama API da anthropic'''
+    client = anthropic.Anthropic()
+
+    message = client.messages.create(
+        model="claude-haiku-4-5",
+        max_tokens=1024,
+        system="Responda sempre em português",
+        messages=[
+            {
+                "role": "user",
+                "content": "Hello, Claude",
+            }
+        ],
+    )
+    for block in message.content:
+        if block.type == "text":
+            print(block.text)
+
+
+if __name__ == "__main__":
+    main()
